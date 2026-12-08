@@ -34,22 +34,83 @@ Algoritmo ejercicio_bono_antiguedad_laboral
 //				Utilizar operaciones aritméticas para calcular el bono y el sueldo total.
 //		Objetivo de aprendizaje: Practicar estructuras condicionales anidadas en cascada, validación de datos, comparación de rangos numéricos y operaciones aritméticas con variables reales.
 	
+	Definir sueldo, porcentaje, sueldofinal, monto Como Real
+	Definir servicio Como Entero
+	Definir opc1, categoria Como Caracter
+	
+	Escribir "************************************************************************";		
+	Escribir "*                CÁLCULO DE BONO POR ANTIGÜEDAD LABORAL                *";
+	Escribir "************************************************************************";
 	Mientras sueldo <= 0 Hacer
 		Escribir "INGRESE SU SUELDO BÁSICO";
 		Leer sueldo;
 		
 		Si sueldo <= 0 Entonces
+			Escribir "ERROR: DEBE INGRESAR UN MONTO MAYOR A 0 ";
 			Escribir "";
-		SiNo
-			acciones_por_falso
 		Fin Si
 	Fin Mientras
-
-	Mientras servicio <= 0 Hacer
-		Escribir "CANTIDAD DE AÑOS EN LA EMPRESA";
-		Leer servicio;
-	Fin Mientras
-
+	Repetir
+		Escribir "¿TIENE 1 AÑO O MÁS EN LA EMPRESA? (S/N)";
+		Leer opc1;
+		opc1 <- Minusculas(opc1);
+		Si opc1 <> "s" & opc1 <> "n" Entonces
+			Escribir "ERROR: EL CARACTER DEBE SER (S) O (N)";
+			Escribir "";
+		Fin Si
+	Hasta Que opc1 == "s" | opc1 == "n"
 	
+	Si opc1 == "s" Entonces
+		Mientras servicio <= 0 Hacer
+			Escribir "INGRESE LA CANTIDAD DE AÑOS EN LA EMPRESA";
+			Leer servicio;
+			
+			Si servicio <= 0 Entonces
+				Escribir "ERROR: LA CANTIDAD DE AÑOS NO ES VALIDA";
+				Escribir "";
+			Fin Si
+		Fin Mientras
+		Si servicio <= 4 Entonces
+			categoria <- "JUNIOR";
+			porcentaje <- 0.05;
+		SiNo
+			Si servicio > 4 & servicio <= 9 Entonces
+				categoria <- "SENIOR";
+				porcentaje <- 0.10;
+			SiNo
+				categoria <- "VETERANO";
+				porcentaje <- 0.15;
+			Fin Si
+		Fin Si
+		monto <- sueldo * porcentaje;
+		sueldofinal <- sueldo + monto;
+	SiNo
+		Mientras servicio <= 0 Hacer
+			Escribir "INGRESE LA CANTIDAD DE MESES EN LA EMPRESA";
+			Leer servicio;
+			
+			Si servicio <= 0 Entonces
+				Escribir "ERROR: LA CANTIDAD DE MESES NO ES VALIDA";
+				Escribir "";
+			Fin Si
+		Fin Mientras
+		categoria <- "NUEVO INGRESO";
+		sueldofinal <- sueldo;
+	Fin Si
 	
+	Escribir "************************************************************************";		
+	Escribir "*                     COMPROBANTE DE LIQUIDACIÓN                       *";
+	Escribir "************************************************************************";
+	Escribir "SUELDO BÁSICO: ", sueldo;
+	Si opc1 == "s" Entonces
+		Escribir "TIEMPO DE SERVICIO EN LA EMPRESA: ", servicio, " AÑOS";
+	SiNo
+		Escribir "TIEMPO DE SERVICIO EN LA EMPRESA: ", servicio, " MESES";
+	Fin Si
+	Escribir "CATEGORIA: ", categoria;
+	Escribir "PORCENTAJE DE BONIFICACIÓN: ", porcentaje, "%";
+	Escribir "MONTO CORRESPONDIENTE AL BONO: ", monto;
+	Escribir "------------------------------------------------------------------------";
+	Escribir "SUELDO FINAL: ", sueldofinal;
+	Escribir "------------------------------------------------------------------------";	
 FinAlgoritmo
