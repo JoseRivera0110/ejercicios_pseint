@@ -20,32 +20,30 @@ Algoritmo ejercicio_promedio_nnumeros
 //			Utilizar una estructura condicional Si, SiNo para validar la cantidad de datos.
 //			Evitar realizar divisiones entre cero.
 //		Objetivo de aprendizaje: Comprender el funcionamiento de los ciclos repetitivos, el uso de variables contadoras y acumuladoras, la lectura de múltiples datos y la aplicación de operaciones aritméticas para calcular la media de un conjunto de valores.	
-	
+	Definir cant, i Como Entero
+	Definir num, suma, prom Como Real
+	suma <- 0;
+	cant <- 0;
 	Escribir "************************************************************************";		
-	Escribir "*      CÁLCULO DEL PROMEDIO DE UNA CANTIDAD DE NÚMEROS DIGITADAS       *";
+	Escribir "*      CÁLCULO DEL PROMEDIO DE UNA CANTIDAD DE NÚMEROS DIGITADOS       *";
 	Escribir "************************************************************************";
-	Mientras cant < 2 Hacer
-		Escribir "INGRESAR CANTIDAD DE NÚMEROS QUE SEA DESEA PROMEDIAR";
-		Leer cant;
-		Si cant < 2 Entonces
-			Escribir "ERROR: INGRESE UNA CANTIDAD MAYOR A 1 PARA PROMEDIAR";
-		Fin Si
-		Escribir "";
-	Fin Mientras
 	Repetir
-		Para i<-1 Hasta cant Con Paso 1 Hacer
-			Escribir "INGRESE EL ", i, " NÚMERO DE ", cant;
-			Leer num;
-			suma <- suma + num;
-		Fin Para
-		Si suma == 0 Entonces
-			Escribir "ERROR: INGRESE"
-		Fin Si
-	Hasta Que suma <> 0
-	prom <- suma / cant;
-	Escribir ""
-	Escribir "LA SUMA TOTAL DE LOS NÚMEROS INGRESADOS FUE: ", suma;
-	Escribir "----------------------------------------------------";
-	Escribir "EL PROMEDIO DE LOS NÚMEROS INGRESADO FUE: ", prom "%";
-	
+		Escribir "INGRESAR CANTIDAD DE NÚMEROS QUE SE DESEA PROMEDIAR";
+		Leer cant;
+		Si cant > 0 Entonces
+			Para i<-1 Hasta cant Con Paso 1 Hacer
+				Escribir "INGRESE EL NÚMERO ", i, " DE ", cant;
+				Leer num;
+				suma <- suma + num;
+			Fin Para
+			prom <- suma / cant;
+			Escribir "";
+			Escribir "LA SUMA TOTAL DE LOS NÚMEROS DIGITADOS FUE: ", suma;
+			Escribir "----------------------------------------------------";
+			Escribir "EL PROMEDIO DE LOS NÚMEROS DIGITADOS FUE: ", prom;
+		SiNo
+			Escribir "ERROR: INGRESE UNA CANTIDAD MAYOR A 0 PARA PROMEDIAR";
+			Escribir "";
+		Fin Si		
+	Hasta Que cant > 0
 FinAlgoritmo
